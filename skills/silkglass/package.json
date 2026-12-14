@@ -1,0 +1,19 @@
+{
+  "name": "silkglass-design-tools",
+  "version": "2.1.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "ai": "7.1.5",
+    "motion": "15.0.2",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.66.0",
+    "pngjs": "7.0.0",
+    "zod": "4.6.7"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+node_modules/
+.env*
+dist/
+*.log
+__pycache__/
+.DS_Store
+.silkglass/
+playwright-report/
+test-results/
