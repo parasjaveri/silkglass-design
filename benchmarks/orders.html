@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Freight desk</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f6f1;color:#122b29;font:16px/1.4 Arial;max-width:940px;margin:auto;padding:24px 5vw}h1{font:normal clamp(41px,7vw,70px)/1 Georgia;margin:16px 0;letter-spacing:-.06em}header{padding-bottom:12px;border-bottom:2px solid;display:flex;justify-content:space-between;font-size:14px}label{display:block;font-size:14px;font-weight:bold}input,select,button{font:inherit;color:inherit;min-height:44px;padding:8px;border:1px solid #738783;border-radius:6px;background:white}input,select{display:block;margin-top:6px;width:100%;font-size:16px;font-weight:normal}form{display:grid;grid-template-columns:1fr 140px;gap:12px}button{cursor:pointer}button:hover,button[aria-current]{background:#dcece6}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005ace;outline-offset:1px}#rows button{display:grid;grid-template-columns:64px auto max-content;align-items:center;width:100%;text-align:left;background-color:transparent;gap:4px;padding:15px 3px;border:0;border-top:1px solid #c6cfc7;border-radius:0}#rows button:hover,#rows button[aria-current]{background:#e2ebe4}#rows span{font-size:14px}strong{font-weight:550;font-size:14px}.late{color:#a52a10}dialog{background:white;color:inherit;border:0;border-radius:12px;padding:28px;width:min(88%,390px)}dialog::backdrop{background:#15262680}.compact #rows button{padding:5px 3px}.compact h1{font:600 32px/1.2 Arial;letter-spacing:-.04em}.compact form{margin-top:14px}#groups{display:none}.compact #groups{display:block;background:#e1e8df;padding:14px;margin:12px 0}.compact #total{font-size:14px}
+@media(max-width:500px){body{padding:16px}form{grid-template-columns:1fr 117px}#rows button{grid-template-columns:50px auto max-content;font-size:15px}#rows span,strong{font-size:13px}}
+</style>
+<header><a href="index.html" style="color:inherit">All six tasks</a> <span>Freight desk · Sample</span></header>
+<main><h1>Orders</h1><div id="groups">18 delayed · 17 on time</div>
+<form onsubmit="return false"><label>Order or city<input type="search" id="query"></label><label>Delivery<select id="statusFilter"><option>All</option><option>Delayed</option><option>On time</option></select></label></form>
+<p id="total" role="status"></p><div id="rows"></div><button id="clear" hidden>Clear filters</button></main>
+<dialog aria-labelledby="title"><h2 id="title"></h2><p id="details"></p><form method="dialog"><button>Back to orders</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s),q=$('#query'),filter=$('select'),info=$('dialog'),rows=$('#rows');
+if(location.hash==='#compact')document.body.classList.add('compact')
+const data=Array.from({length:35},(_,i)=>({id:301+i,city:['Delhi','Nagpur','Amritsar','Pune','Thane','Bhopal','Jaipur'][i%7],hours:i%2?0:36-i}))
+let active;
+function draw(){
+const found=data.filter(e=>(e.city+e.id).toLowerCase().includes(q.value.trim().toLowerCase())&&(!filter.selectedIndex||(e.hours?1:2)===filter.selectedIndex))
+$('#total').textContent=found.length?found.length+' of 35 orders':'No matches';$('#clear').hidden=!!found.length;
+rows.replaceChildren()
+for(const e of found){const b=document.createElement('button'),status=e.hours?e.hours+' h late':'On time';b.innerHTML='<span>#'+e.id+'</span>'+e.city+'<strong class="'+(e.hours?'late':'')+'">'+status+'</strong>';if(active===e.id)b.setAttribute('aria-current','true');b.onclick=()=>{active=e.id;rows.querySelector('[aria-current]')?.removeAttribute('aria-current');b.setAttribute('aria-current','true');$('#title').textContent='Order #'+e.id;$('#details').textContent=e.city+' · '+status;info.showModal()};rows.append(b)}
+}
+q.oninput=filter.onchange=draw;$('#clear').onclick=()=>{q.value='';filter.selectedIndex=0;draw();q.focus()};draw()
+</script></html>

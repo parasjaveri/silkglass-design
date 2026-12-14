@@ -39,6 +39,20 @@ run(1,'inspect',pageFile,'--out',path('different'),'--baseline',path('good'),'--
 assert((await json('different/report.json')).results[0].diff.pixels>0)
 run(1,'inspect','https://example.org/','--out',path('remote'))
 console.log('PASS visual regression, budgets, overflow, axe and project memory')
+// A visually correct first frame can still quote the wrong price after a change.
+const plans=path('plans.html')
+const htmlPlans=(await readFile('benchmarks/plans.html','utf8'))
+  .replace('<link href="style.css" rel="stylesheet">','<style>'+await readFile('benchmarks/style.css','utf8')+'</style>')
+  .replace('../skills/silkglass/assets/mark.svg',pathToFileURL(join(root,'assets/mark.svg')).href)
+  .replace('valid?due:',"valid?(year?due:'€480 per year'):")
+await writeFile(plans,htmlPlans)
+run(0,'inspect',plans,'--out',path('stale-start'),'--widths','390')
+run(1,'inspect',plans,'--out',path('stale'),'--widths','390','--journey',resolve('tests/journeys.mjs'))
+const stale=await json('stale/report.json')
+assert.equal(stale.results.at(-1).key,'A-390-annual')
+assert(stale.results.at(-1).flags.includes('journey failed'))
+assert((await readFile(path('stale/A-390-failure.png'))).length>0)
+console.log('PASS caught stale monthly price after a clean first frame')
 const png=await readFile(path('good/A-390.png'))
 const choice={choice:'tie',reason:'Same layout',observations:[],nextChange:'None',manualCheck:'Try checkout'}
 const model=new MockLanguageModelV3({doGenerate:async args=>{
@@ -59,6 +73,22 @@ try{
   const page=await browser.newPage({viewport:{width:390,height:844},offline:true})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
+  for(const target of ['index.html','skills/silkglass/assets/directions.html']){
+    await page.goto(pathToFileURL(resolve(target)).href)
+    const field=page.locator('#task-text')
+    await field.fill('Retain this brief')
+    await page.locator('[data-style=lake]').press('Enter')
+    assert.equal(await field.inputValue(),'Retain this brief')
+    assert.equal(await page.locator('.direction').getAttribute('data-design'),'lake')
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await page.locator('[data-style=blueprint]').press('Space')
+    assert.equal(await field.inputValue(),'Retain this brief')
+    await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
+    await page.locator('#copy-task').click()
+    assert(await field.evaluate(el=>el.selectionEnd-el.selectionStart===el.value.length))
+    await field.fill('  ')
+    assert(await page.locator('#copy-task').isDisabled())
+  }
   await page.goto(pathToFileURL(resolve('demo/index.html')).href)
   const count=()=>page.locator('.track').evaluateAll(rows=>rows.filter(r=>r.getBoundingClientRect().bottom<=innerHeight && r.getBoundingClientRect().top>=0).length)
   const first=await count()

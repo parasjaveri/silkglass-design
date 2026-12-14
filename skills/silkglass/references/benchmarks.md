@@ -11,4 +11,12 @@ Use the same content, time allowance, device sizes and task with and without the
 | Plans | Compare the yearly cost for five seats, then switch to monthly | Total, cadence and selected action agree. Keyboard users can switch. |
 | Editor | Change a caption, preview, reopen, undo and export | The result matches the preview. Draft and example remain independent. |
 
-Run only trials relevant to the release. The included player demonstrates a measurable layout tradeoff. The other briefs are reusable protocols, not claims of completed user research.
+[Open the six runnable examples](https://parasjaveri.github.io/silkglass-design/benchmarks/). In the source repository after setting up the workbench, run `node tests/benchmarks.mjs` for Chromium or add `chromium firefox webkit` after installing all three browsers. The runner saves screenshots and results at 320, 390 and 1440 pixels. The Windows WebKit audio fallback checks downloaded PCM data separately. A fallback does not count as playback.
+
+To inspect each state, run this from the repository root.
+
+```sh
+node skills/silkglass/scripts/inspect.mjs benchmarks/booking.html --journey tests/journeys.mjs --out booking-review --widths 320,390,1440
+```
+
+The scripted checks assess these fixtures. A claim about design quality or the effect of adding the skill requires a separate controlled comparison.

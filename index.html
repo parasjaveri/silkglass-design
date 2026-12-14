@@ -7,10 +7,10 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#faf9f6;color:#191917;font:16px/1.46 Arial,Helvetica,sans-serif;letter-spacing:-.023em}
-header,main,footer{width:min(89%,1360px);margin:auto}
+main,footer{width:min(89%,1360px);margin:auto}
 header,footer,.brand,.nav,.pick,.install,.intro{display:flex;align-items:center}
 header,footer{justify-content:space-between;gap:16px}
-header{height:87px;border-bottom:1px solid #dbdad6}
+
 a,button{color:inherit;text-underline-offset:4px}a:hover{text-decoration:underline}
 .brand{font-size:28px;font-weight:700;letter-spacing:-.075em;gap:10px}
 .brand svg{width:38px}
@@ -18,8 +18,8 @@ a,button{color:inherit;text-underline-offset:4px}a:hover{text-decoration:underli
 .nav a,footer a{text-decoration:none}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;padding:clamp(36px,4vw,70px) 0}
 h1,h2,p,figure{margin:0}
-h1{font-size:clamp(54px,6.64vw,110px);line-height:.99;letter-spacing:-.068em;font-weight:600;margin-left:-.045em}
-h1 em{font:italic 1.09em/.98 Georgia,serif;letter-spacing:-.067em;color:#bc3915}
+.compare{font-size:clamp(54px,6.64vw,110px);line-height:.99;letter-spacing:-.068em;font-weight:600;margin-left:-.045em}
+.compare em{font:italic 1.09em/.98 Georgia,serif;letter-spacing:-.067em;color:#bc3915}
 .intro p{max-width:460px;font-size:clamp(18px,1.52vw,23px);color:#4e4c46;line-height:1.43;letter-spacing:-.03em;margin:28px 0 32px}
 .install{max-width:510px;justify-content:space-between;gap:14px;background:#20201f;color:#fff;border-radius:12px;padding:12px 13px 12px 21px}
 code{font:14px/1.5 ui-monospace,Consolas,monospace;letter-spacing:-.02em;overflow-wrap:anywhere}
@@ -40,15 +40,43 @@ h2{letter-spacing:-.055em;font-weight:600;font-size:27px;line-height:1.1;margin-
 .details p{color:#54514b;max-width:365px;margin-bottom:14px}
 footer{padding:24px 0 36px;font-size:14px;color:#535149}
 @media(min-width:901px) and (max-height:840px){#phone{width:210px}.intro{padding:40px 0}}
-@media(max-width:900px){.intro{grid-template-columns:1fr;gap:38px;max-width:610px;margin:auto}h1{font-size:clamp(56px,11.6vw,88px)}.details{grid-template-columns:1fr;gap:36px}.details p{max-width:510px}.install{max-width:none}}
+@media(max-width:900px){.intro{grid-template-columns:1fr;gap:38px;max-width:610px;margin:auto}.compare{font-size:clamp(56px,11.6vw,88px)}.details{grid-template-columns:1fr;gap:36px}.details p{max-width:510px}.install{max-width:none}}
 @media(max-width:540px){header{height:69px}.brand{font-size:23px;gap:6px}.brand svg{width:30px}.nav{gap:14px;font-size:14px}.nav a:first-child{display:none}.intro{padding:40px 0}.intro p{margin:21px 0 24px}code{font-size:13px}.install{padding-left:15px}.pick button{padding-inline:15px}.after{font-size:13px}footer{flex-wrap:wrap}}
-@media(max-width:365px){h1{font-size:48px}.pick button{padding-inline:10px}}
+@media(max-width:365px){.compare{font-size:48px}.pick button{padding-inline:10px}}
+.questions{max-width:760px;margin:54px auto 60px}.questions details{border-bottom:1px solid #dbdad6;padding:18px 0}.questions summary{font-size:18px;font-weight:600;cursor:pointer}.questions p{margin-top:14px;max-width:65ch}
 </style>
-<header><div class="brand"><svg viewBox="0 0 54 50" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 19C16 -9 36 47 51 15M3 25C16 -3 36 53 51 21M3 31C16 3 36 59 51 27M3 37C16 9 36 65 51 33"/></svg>Silkglass</div><nav class="nav"><a href="#tools">How it works</a><a href="demo/">Try the player</a><a href="https://github.com/parasjaveri/silkglass-design">GitHub ↗</a></nav></header>
+<link rel="stylesheet" href="skills/silkglass/assets/directions.css">
+<section class="direction" data-design="blueprint" aria-label="Compare two landing page designs">
+<header><div class="lockup"><svg viewBox="0 0 54 50" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 19C16 -9 36 47 51 15M3 25C16 -3 36 53 51 21M3 31C16 3 36 59 51 27M3 37C16 9 36 65 51 33"/></svg>Silkglass</div>
+<nav aria-label="Design tools"><a href="benchmarks/">Six demos</a><a href="#install">Install skill</a><a href="https://github.com/parasjaveri/silkglass-design">GitHub ↗</a>
+<div class="switcher" role="group" aria-label="Page design"><button data-style="blueprint" aria-pressed="true">Blueprint</button><button data-style="lake" aria-pressed="false">Lake</button></div></nav></header>
+<div class="stage">
+<h1>One brief.<br>Two directions<span>.</span></h1>
+<p>Silkglass gives your coding agent a way to build two interfaces and test the same task in both.</p>
+<div class="task">
+<textarea id="task-text" aria-label="Edit your design brief" rows="2">$silkglass Design two ways to book a ferry. If the fare changes, keep my guests and show the new total before I confirm.</textarea>
+<div><output id="task-status" for="task-text">First, <a href="#install" style="text-decoration:underline">install in Codex</a>.</output>
+<button id="copy-task">Copy brief</button></div>
+</div></div>
+<div class="route" aria-hidden="true">
+<svg viewBox="0 0 1020 164" fill="none" stroke="currentColor">
+<defs><pattern id="pins" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke-opacity=".65"/></pattern>
+<path id="wire" d="M-20 82H286Q306 82 322 66L355 33Q365 23 386 23H634Q655 23 665 33L698 66Q714 82 734 82H1040"/></defs>
+<g stroke-width="1.3">
+<g opacity=".43"><path d="M0 34h165l45 45m-72 58h85l55-55m735 36H827l-36-36m56 0 50-50h120M510 0v164" stroke-dasharray="4 5"/>
+<use href="#wire"/><use href="#wire" transform="translate(0 164) scale(1 -1)"/></g>
+<g stroke="#ffd592" stroke-width="3"><use href="#wire" class="signal"/><use href="#wire" class="signal return" transform="translate(0 164) scale(1 -1)"/></g>
+<g fill="url(#pins)"><path d="M267 62h39v40h-39zM714 62h39v40h-39z"/><path d="M444 62h52v40h-52zm80 0h52v40h-52z"/></g>
+<g fill="#1048d4"><rect x="373" y="4" width="58" height="38" rx="3"/><rect x="590" y="121" width="58" height="38" rx="3"/></g>
+<path d="M384 13h36v8h-36zm0 14h14v8h-14zm19 0h17v8h-17zm217 103h17v21h-17zm-19 0h13m-13 6h13m-13 6h13m-13 6h9"/>
+<path fill="#ffd191" stroke="none" d="m185 82 8-8 8 8-8 8zm633 0 8-8 8 8-8 8z"/>
+<path d="M482 78c15-33 42 33 56-5m-56 12c15-33 42 33 56-5m-56 12c15-33 42 33 56-5" stroke-width="3" stroke-linecap="round"/></g>
+</svg></div>
+</section>
 <main>
-<div class="intro">
-<div><h1>One brief.<br>Two layouts.<br><em>Try both.</em></h1>
-<p>Silkglass helps your coding agent build two working designs, test the same task on each and keep what works.</p>
+<div class="intro" id="install">
+<div><h2 class="compare">Which player<br>gets you to<br><em>track three?</em></h2>
+<p>Switch between the cover and the tracklist. Count how many songs you can see before you scroll. <a href="benchmarks/">Try all six demos ↗</a></p>
 <div class="install"><code id="command">npx skills add parasjaveri/silkglass-design --agent codex</code><button id="copy">Copy</button></div>
 <div class="after" id="status" role="status">Run in your project, then type <strong>$silkglass</strong> in Codex. <a href="https://github.com/parasjaveri/silkglass-design#install">Setup</a></div></div>
 <figure><div class="pick" role="group" aria-label="Compare player layouts"><button aria-pressed="true" id="a">Sleeve</button><button aria-pressed="false" id="b">Tracklist</button></div>
@@ -60,8 +88,14 @@ footer{padding:24px 0 36px;font-size:14px;color:#535149}
 <div><h2>Check what changed</h2><p>Compare screenshots, find accessibility issues and check page weight. The optional browser tools run locally.</p><a href="https://github.com/parasjaveri/silkglass-design/blob/main/skills/silkglass/references/workbench.md">Explore the tools</a></div>
 <div><h2>Keep the decisions</h2><p>Extract colours, type and spacing from a page. Save the choices you approve in DESIGN.md for the next round.</p><a href="https://github.com/parasjaveri/silkglass-design/releases/latest">Download the skill</a></div>
 </section>
+<section class="questions" aria-labelledby="before"><h2 id="before">Before you install</h2>
+<details><summary>What do I need?</summary><p>Use Node and Git to install the skill. In your project, choose Silkglass in Codex and paste your brief. For screenshot and accessibility checks, follow the <a href="https://github.com/parasjaveri/silkglass-design#optional-tools">optional browser setup</a>.</p></details>
+<details><summary>Does this page send my brief to an AI?</summary><p>Copy brief puts the text on your clipboard. It stays in your browser until you share it. The optional model tools require a key and an explicit send flag and may cost money.</p></details>
+<details><summary>How do I know which design works better?</summary><p>Give both designs the same task. In the booking demo, the price changes after you choose two guests. Check whether you can see the new total and keep both guests before you commit. <a href="benchmarks/booking.html">Try the booking task ↗</a></p></details>
+</section>
 </main>
-<footer><span>Silkglass Design v2.1.0 · MIT</span><a href="https://parasjaveri.com/">Made by Paras Javeri ↗</a></footer>
+<footer><span>Silkglass Design v2.2.0 · MIT</span><a href="https://parasjaveri.com/">Made by Paras Javeri ↗</a></footer>
+<script src="skills/silkglass/assets/directions.js"></script>
 <script>
 const $=id=>document.getElementById(id)
 function show(queue){

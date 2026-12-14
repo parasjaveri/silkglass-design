@@ -12,7 +12,19 @@ node scripts/inspect.mjs http://localhost:3000 --out /project/before --ready "ma
 node scripts/inspect.mjs http://localhost:3000 --out /project/after --baseline /project/before
 ```
 
-The inspector captures initial state only. Provide trusted local fixture routes for empty, loading, error and detail states when available, or exercise them with the project tests. For example, open http://localhost:3000/orders?fixture=empty only if the project defines it.
+The default run captures the initial page. For a multi-step check, pass `--journey /project/trusted.mjs`. This imports local Node code with your permissions. Read it first. Use a local test fixture, keep real submissions disabled and use synthetic data.
+
+```js
+export default async function ({page, expect, capture, width, direction}) {
+  await page.getByLabel('Seats').fill('5')
+  await page.getByRole('radio', {name:/monthly/i}).check()
+  await expect(page.locator('#amount')).toHaveText('€50 per month')
+  await capture('monthly')
+}
+```
+
+Adapt the selectors to the app. Each width and layout starts in a fresh context. Capture at least one state with a unique lowercase label. A failed assertion sets a nonzero exit status and attempts to save the failure frame. Use the same labels, browser, widths, theme and motion settings for baselines. `--motion` enables normal motion preferences. Run both modes when transitions matter. A screenshot cannot verify motion quality.
+
 
 Use a new output folder with an existing parent. The first command creates a side-by-side index.html, PNGs and report.json. Open the images, try the task on each route and compare by the same measure, such as items visible before scrolling, errors recovered or actions to completion. Record a tie if warranted. Keep the selected result and rerun after edits. A zero flag count is not a design verdict.
 

@@ -2,7 +2,7 @@
 
 Build two working layouts. Try the same task on both. Keep the better result and the reasons behind it.
 
-[Try the comparison](https://parasjaveri.github.io/silkglass-design/) · [Play the demo](https://parasjaveri.github.io/silkglass-design/demo/) · [Download the skill](https://github.com/parasjaveri/silkglass-design/releases/download/v2.1.0/silkglass-design-2.1.0.zip)
+[Try the comparison](https://parasjaveri.github.io/silkglass-design/) · [Play the demo](https://parasjaveri.github.io/silkglass-design/demo/) · [Download the skill](https://github.com/parasjaveri/silkglass-design/releases/download/v2.2.0/silkglass-design-2.2.0.zip)
 
 ## Install
 
@@ -26,6 +26,12 @@ The skill also handles focused fixes, design critiques, app flows, responsive si
 <a href="https://parasjaveri.github.io/silkglass-design/demo/#queue"><img src="images/tracklist.png" width="275" alt="Track list leads and all three songs fit"></a>
 
 At 390 × 844, the artwork-first layout shows two complete rows. The list-first version shows all three. Switch between them without losing playback position. Audio and graphics are generated on the device. Browser media support varies. A WAV download is available if playback fails.
+
+## New in 2.2
+
+[Blueprint and Lake](https://parasjaveri.github.io/silkglass-design/) let you switch between a technical diagram and an illustrated landscape without losing your brief. [Open the standalone example](skills/silkglass/assets/directions.html) from the installed skill to adapt both locally.
+
+[Run six examples](https://parasjaveri.github.io/silkglass-design/benchmarks/) covering bookings, portfolios, pricing, editing, orders and playback. The inspector now takes a [trusted local Playwright journey](tests/journeys.mjs) so you can check what happens after the first screen.
 
 ## Optional tools
 
@@ -53,7 +59,7 @@ Read the [commands and limits](skills/silkglass/references/workbench.md) before 
 
 ## Verify
 
-From the repository root after the optional setup, run `node tests/verify.mjs`. Tests exercise the player, design records, motion helpers, the SDK adapters and deliberate layout, accessibility, performance and pixel regressions. [Six repeatable briefs](skills/silkglass/references/benchmarks.md) cover other workflows. Automated checks do not measure taste or replace usability research.
+From the repository root after the optional setup, run `node tests/verify.mjs` and `node tests/benchmarks.mjs`. Tests exercise the player, design records, motion helpers, the SDK adapters and deliberate layout, accessibility, performance and pixel regressions. [Six repeatable briefs](skills/silkglass/references/benchmarks.md) define the checks. The pricing regression test keeps a correct first screen and deliberately shows a stale annual total after changing billing cycles. The journey catches it. Automated checks do not measure taste or replace usability research.
 
 ## Open source
 

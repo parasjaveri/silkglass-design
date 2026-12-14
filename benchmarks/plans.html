@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing · Silkglass Design</title>
+<link href="style.css" rel="stylesheet">
+<style>fieldset{padding:0;margin:0;border:0;display:grid;gap:8px;min-width:0}legend{padding:0 0 10px}fieldset label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px;border:1px solid #888;border-radius:12px;cursor:pointer}fieldset label:has(:checked){background:#efeee3;border-color:#34392a}fieldset input{width:18px;height:18px;min-height:0;margin:0 3px 0 0;accent-color:#27382b}fieldset span{margin-left:auto;font-weight:400}.stack{gap:17px}#hint{margin-top:-10px}#seats[aria-invalid=true]{border-color:#aa2d03}#amount{font-variant-numeric:tabular-nums}</style>
+<header><a href="index.html"><img alt="" src="../skills/silkglass/assets/mark.svg">Silkglass</a><span>Pricing · Demo</span></header>
+<main class="narrow stack"><div><h1>Team plan</h1><p class="lead">Choose a billing cycle for your workspace.</p></div>
+<label>Seats<input type="number" id="seats" min="1" max="100" step="1" value="1" required aria-describedby="hint"></label>
+<p id="hint" class="muted">Choose 1 to 100 seats.</p>
+<fieldset><legend>Billing cycle</legend>
+<label><input type="radio" name="cycle" id="annual" checked>Yearly <span>€96 per seat per year</span></label>
+<label><input type="radio" name="cycle" id="monthly">Monthly <span>€10 per seat per month</span></label>
+</fieldset>
+<section class="rule stack" aria-live="polite"><h2 id="amount" class="price"></h2><p id="math"></p></section>
+<button class="primary" id="choose"></button><p role="status" id="summary">No payment will be collected.</p></main>
+<footer><a href="index.html">← All six tasks</a><a href="../index.html">Get the skill ↗</a></footer>
+<script>
+const $=s=>document.getElementById(s)
+function sync(){
+ const n=$('seats').valueAsNumber,valid=$('seats').validity.valid
+ const year=$('annual').checked,unit=year?'year':'month',price=year?96:10
+ const due='€'+(n*price)+' per '+unit
+ $('choose').disabled=!valid
+ $('seats').setAttribute('aria-invalid',String(!valid))
+ $('amount').textContent=valid?due:'Check seat count'
+ $('math').textContent=valid?(n+' × €'+price+' per '+unit+'. '+(year?'Save €'+n*24+' a year compared with monthly billing.':'€'+n*120+' over 12 months.')):'Enter a whole number from 1 to 100.'
+ $('choose').textContent=valid?'Review '+due:'Review plan'
+ $('summary').textContent='No payment will be collected.'
+}
+document.querySelectorAll('input').forEach(el=>el.oninput=sync)
+$('choose').onclick=()=>{$('summary').textContent='Demo selection for '+$('seats').value+' seats at '+$('amount').textContent+'. No payment collected.'}
+sync()
+</script>
+</html>

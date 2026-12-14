@@ -18,3 +18,4 @@ jobs:
       - run: npx playwright install --with-deps chromium --only-shell
         working-directory: skills/silkglass
       - run: node tests/verify.mjs
+      - run: node tests/benchmarks.mjs
